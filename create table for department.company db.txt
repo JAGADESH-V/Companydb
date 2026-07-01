@@ -1,0 +1,97 @@
+ MySQL  localhost:33060+ ssl  companydb  SQL >create table departmets(DeptID int primary key,DeptName varchar(20));
+
+  MySQL  localhost:33060+ ssl  companydb  SQL >create table employees(EmpID int primary key,EmpName varchar(20),DeptID int,Salary int);
+
+ MySQL  localhost:33060+ ssl  companydb  SQL >insert into departmets(DeptID,DeptName) values (101,'SALES'), (102,'HR'), (103,'IT'), (105,'MARKETING');
+
+  MySQL  localhost:33060+ ssl  companydb  SQL >insert into employees(EmpID,EmpName,DeptID,Salary) values(1,'Arun',101,45000),(2,'bhavya',102,52000),(3,'Chitra',101,45000),(4,'Dinesh',103,39000),(5,'Esha',null,41000),(6,'Farhan',104,55000);
+
+ MySQL  localhost:33060+ ssl  companydb  SQL > select * from employees;
++-------+---------+--------+--------+
+| EmpID | EmpName | DeptID | Salary |
++-------+---------+--------+--------+
+|     1 | Arun    |    101 |  45000 |
+|     2 | Bhavya  |    102 |  52000 |
+|     3 | Chitra  |    101 |  45000 |
+|     4 | Dinesh  |    103 |  39000 |
+|     5 | Esha    |   NULL |  41000 |
+|     6 | Farhan  |    104 |  55000 |
++-------+---------+--------+--------+
+6 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  companydb SQL > select * from departmets;
++--------+-----------+
+| DeptID | DeptName  |
++--------+-----------+
+|    101 | SALES     |
+|    102 | HR        |
+|    103 | IT        |
+|    105 | MARKETING |
++--------+-----------+
+
+
+ MySQL  localhost:33060+ ssl  companydb SQL > select e.EmpName,d.DeptName,e.Salary from employees e inner join departmets d on e.DeptID=d.DeptID;
++---------+----------+--------+
+| EmpName | DeptName | Salary |
++---------+----------+--------+
+| Arun    | SALES    |  45000 |
+| Bhavya  | HR       |  52000 |
+| Chitra  | SALES    |  45000 |
+| Dinesh  | IT       |  39000 |
++---------+----------+--------+
+4 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  companydb  SQL > select e.EmpName,d.DeptName,e.Salary from employees e left join departmets d on e.DeptID=d.DeptID;
++---------+----------+--------+
+| EmpName | DeptName | Salary |
++---------+----------+--------+
+| Arun    | SALES    |  45000 |
+| Bhavya  | HR       |  52000 |
+| Chitra  | SALES    |  45000 |
+| Dinesh  | IT       |  39000 |
+| Esha    | NULL     |  41000 |
+| Farhan  | NULL     |  55000 |
++---------+----------+--------+
+6 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  companydb  SQL > select e.EmpName,d.DeptName,e.Salary from employees e right join departmets d on e.DeptID=d.DeptID;
++---------+-----------+--------+
+| EmpName | DeptName  | Salary |
++---------+-----------+--------+
+| Chitra  | SALES     |  45000 |
+| Arun    | SALES     |  45000 |
+| Bhavya  | HR        |  52000 |
+| Dinesh  | IT        |  39000 |
+| NULL    | MARKETING |   NULL |
++---------+-----------+--------+
+5 rows in set (0.0010 sec)
+ MySQL  localhost:33060+ ssl  companydb  SQL > select e.EmpName,d.DeptName,e.Salary from employees e left join departmets d on e.DeptID=d.DeptID union select e.EmpName,d.DeptName,e.Salary from employees e right join departmets d on e.DeptId=d.DeptId;
++---------+-----------+--------+
+| EmpName | DeptName  | Salary |
++---------+-----------+--------+
+| Arun    | SALES     |  45000 |
+| Bhavya  | HR        |  52000 |
+| Chitra  | SALES     |  45000 |
+| Dinesh  | IT        |  39000 |
+| Esha    | NULL      |  41000 |
+| Farhan  | NULL      |  55000 |
+| NULL    | MARKETING |   NULL |
++---------+-----------+--------+
+
+ MySQL  localhost:33060+ ssl   companydb   SQL > select e.* from employees e left join departmets d on e.DeptID=d.DeptID where d.DeptID is null;
++-------+---------+--------+--------+
+| EmpID | EmpName | DeptID | Salary |
++-------+---------+--------+--------+
+|     5 | Esha    |   NULL |  41000 |
+|     6 | Farhan  |    104 |  55000 |
++-------+---------+--------+--------+
+
+ MySQL  localhost:33060+ ssl   companydb   SQL > select d.* from employees e right join departmets d on e.DeptID=d.DeptID where e.EmpID is null;
++--------+-----------+
+| DeptID | DeptName  |
++--------+-----------+
+|    105 | MARKETING |
++--------+-----------+
+
+ select e.EmpName,d.DeptName,e.Salary from employees e,departmets d where e.DeptID=d.DeptID;
++---------+----------+--------+
+| EmpName | DeptName | Salary |
++---------+----------+--------+
+| Arun   
